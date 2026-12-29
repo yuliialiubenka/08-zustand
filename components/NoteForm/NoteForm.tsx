@@ -47,7 +47,7 @@ export default function NoteForm() {
 
     const formAction = (formData: FormData) => {
         const values: CreateNoteParams = {
-            title: String(formData.get('title') ?? ''),
+            title: String(formData.get('title') ?? '').trim(),
             content: String(formData.get('content') ?? ''),
             tag: formData.get('tag') as NoteTag,
         };
@@ -116,7 +116,12 @@ export default function NoteForm() {
             </div>
 
             <div className={css.actions}>
-                <button type="button" className={css.cancelButton} onClick={handleCancel}>
+                <button
+                    type="button"
+                    className={css.cancelButton}
+                    onClick={handleCancel}
+                    disabled={isPending}
+                >
                     Cancel
                 </button>
                 <button type="submit" className={css.submitButton} disabled={isPending}>
