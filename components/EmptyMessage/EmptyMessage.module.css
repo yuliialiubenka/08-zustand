@@ -1,0 +1,11 @@
+.text {
+    margin: 32px auto;
+    max-width: 600px;
+    padding: 12px 16px;
+    font-size: 16px;
+    text-align: center;
+    color: #41464b;
+    background-color: #e2e3e5;
+    border: 1px solid #d3d6d8;
+    border-radius: 4px;
+}
